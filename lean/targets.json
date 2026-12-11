@@ -24,6 +24,30 @@
           "value": "将恰有指定正整数次子序列出现的词的计数从二进制字母表推广到任意有限字母表。猜想确定展开中允许出现的指数底数，对最大底数所乘多项式的次数给出上界，并给出取等的两个充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The binary specialization keeps a single base of one. A short host has zero occurrences. Both boundary positions and zero binomial offset are admitted, and zero polynomial degree is bottom.",
+        "correspondence": {
+          "conclusion": "One family of real polynomials and a threshold give the stated expansion at all later lengths. The polynomial for the largest base has the stated degree bound and attains it under either named condition.",
+          "correspondence": "The shift from zero-based to one-based indexing gives exactly the bases in the source. Natural word lengths express its eventual statement and the bottom degree accounts for the zero polynomial.",
+          "definitions": "The target builds the pattern from maximal constant runs and counts its subsequences by position multiplicity, then counts host words with the specified frequency.",
+          "hypotheses": "The alphabet size and run count are each at least two, and the prescribed frequency is any positive integer. Run lengths are positive and adjacent run labels differ.",
+          "reviewer": "site-review-B_01hYubSb9m_XpW2_ZUzT_IQYKpbceARdNQUC_s6do",
+          "scope": "The target covers all of Conjecture One. The separate binary equality classification on page nineteen and the single-occurrence result are recorded in their own scope.",
+          "source_statement": "Bruda’s original conjecture one appears on printed page eighteen, section four, first subsection, of the first arXiv version."
+        },
+        "dependencies": "The target imports Mathlib for standard data types, operations and arithmetic. Its proposition includes no upstream theorem as a hypothesis. Lean elaboration is handled by the server and repository CI.",
+        "domains": "Finite alphabets are represented up to relabeling by finite ordinal types. Word lengths, run lengths and counts take natural values. The polynomial family has real coefficients.",
+        "evidence": {
+          "audit_sha256": "209694bd2756a1f341bfd9466b5d855888c153f35336048f0af4131af20cd59b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98a117169d7eb8dc49f05a9add6683e85ac663fe98282cbe5cdb77256243261a"
+        },
+        "nonvacuity": "Admissible patterns exist over every allowed alphabet, for example a word with two different consecutive letters. Every threshold leaves infinitely many host lengths under the final universal quantifier.",
+        "preparer": "site-publication-dffbc327d84d031e815e0d75229c98fc9f5ed289",
+        "reviewer": "site-review-B_01hYubSb9m_XpW2_ZUzT_IQYKpbceARdNQUC_s6do",
+        "source_sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6",
+        "target_digest": "e79583394427b5f9d1c9bc6c06fbfd74ad620c3cf58269aa0f45e10c361d5745"
+      },
       "source": {
         "authors": [
           "Glenn Bruda"
@@ -34,7 +58,7 @@
         "revision": "dffbc327d84d031e815e0d75229c98fc9f5ed289",
         "sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e79583394427b5f9d1c9bc6c06fbfd74ad620c3cf58269aa0f45e10c361d5745"
     }
   }
