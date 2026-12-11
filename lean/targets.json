@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-064515-801D-FiniteAlphabetSubsequenceFrequencyExpansion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $m,p,k$, there exist real polynomials $q_1,\\ldots,q_{m-1}$ and a nonnegative integer $N$ such that for every integer $n\\ge N$,\n$$\nB_p^{(m)}(n,k)=\\sum_{i=1}^{m-1}q_i(n)(m-i)^n.\n$$\nThe first polynomial satisfies $\\deg q_1\\le \\ell-r+1$, with the zero polynomial assigned degree $-\\infty$. Moreover, $\\deg q_1=\\ell-r+1$ whenever either of the following holds.\n\n1. Some run of $p$ has length one.\n2. The first or last run of $p$ has length $b\\ge 2$ and $k=\\binom{b+s}{b}$ for some integer $s\\ge 0$.",
+          "title": "Bruda's finite alphabet subsequence frequency conjecture",
+          "value": "Extends the enumeration of words with an exact positive number of subsequence occurrences from the binary alphabet to every finite alphabet. It specifies the possible exponential bases, bounds the degree of the polynomial multiplying the largest base, and gives two sufficient conditions for equality."
+        },
+        "zh": {
+          "statement": "对于每组满足上述条件的 $m,p,k$，存在实系数多项式 $q_1,\\ldots,q_{m-1}$ 和非负整数 $N$，使得对每个整数 $n\\ge N$，\n$$\nB_p^{(m)}(n,k)=\\sum_{i=1}^{m-1}q_i(n)(m-i)^n.\n$$\n其中首个多项式满足 $\\deg q_1\\le \\ell-r+1$，约定零多项式的次数为 $-\\infty$。此外，下列任一条件成立时，$\\deg q_1=\\ell-r+1$。\n\n1. $p$ 有一个长度为一的游程。\n2. $p$ 的首个或末个游程的长度为 $b\\ge 2$，且存在整数 $s\\ge 0$ 使 $k=\\binom{b+s}{b}$。",
+          "title": "布鲁达的有限字母表子序列频次猜想",
+          "value": "将恰有指定正整数次子序列出现的词的计数从二进制字母表推广到任意有限字母表。猜想确定展开中允许出现的指数底数，对最大底数所乘多项式的次数给出上界，并给出取等的两个充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Glenn Bruda"
+        ],
+        "locator": "Page eighteen, section four, first subsection, conjecture one.",
+        "path": "README.md",
+        "prior_credit": "Glenn Bruda posed the conjecture. In the same version he credits Valentino Vito with an affirmative resolution conveyed by personal communication and lists the related paper as in preparation.",
+        "revision": "dffbc327d84d031e815e0d75229c98fc9f5ed289",
+        "sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6"
+      },
+      "state": "preparing",
+      "target_digest": "e79583394427b5f9d1c9bc6c06fbfd74ad620c3cf58269aa0f45e10c361d5745"
+    }
+  }
 }
