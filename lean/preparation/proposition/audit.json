@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two runs and two letters are both included. A one-letter alphabet cannot have a pattern with two distinct adjacent run labels. Nonadjacent run labels may repeat.",
+      "clause": "alphabet-pattern-runs-and-positive-count",
+      "conclusion": "Flattening the blocks gives precisely an eligible pattern over the chosen alphabet. The rest of the proposition applies to every such input.",
+      "definitions": "Positive constant blocks with unequal consecutive labels give exactly the maximal runs. Each eligible word has this decomposition, with length the sum of the block lengths.",
+      "dependencies": "The encoding uses finite ordinal types, ordered list tabulation, replication and concatenation from Mathlib. No imported classification of words is assumed.",
+      "hypotheses": "The alphabet has at least two letters, the pattern has at least two runs and the prescribed count is positive. The Lean restrictions impose no requirement to use every letter.",
+      "nonvacuity": "The two-letter pattern consisting of a zero followed by a one meets the hypotheses when the prescribed count is one.",
+      "quantifiers": "Alphabet size, run count and exact occurrence count are universal, followed by every permitted sequence of run letters and lengths. The pattern is determined by these data.",
+      "scope_and_credit": "Bruda poses the unrestricted finite-alphabet conjecture on page eighteen. The maximal-run convention extends Definition One dot Three from page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host shorter than the pattern offers no selection of the required size, so it contributes nothing for a positive occurrence count.",
+      "clause": "count-by-position-choice",
+      "conclusion": "The filtered cardinality counts distinct host words with exactly the required number of occurrences. It does not count embeddings as separate host words.",
+      "definitions": "The length-filtered sublist list retains one entry per increasing position selection. Counting entries equal to the pattern counts repeated spellings with their position multiplicities.",
+      "dependencies": "Finite function enumeration, ordered list tabulation, length-filtered sublists and list counting implement the definition using Mathlib.",
+      "hypotheses": "Occurrence requires matching the pattern at all selected positions. The selections are strictly increasing and may skip positions. A host word qualifies only at the specified count.",
+      "nonvacuity": "For a pattern consisting of zero then one, the host consisting of two zeros then one has two selections even though both spell the same word.",
+      "quantifiers": "For each natural length the host word ranges over every function from the finite position type to the fixed finite alphabet.",
+      "scope_and_credit": "Page two Definitions One dot One and One dot Two give the position and exact-count conventions. Page eighteen explicitly extends the host count to finite alphabets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a two-letter alphabet the single base is one, yielding ordinary eventual polynomiality. The smallest included base is one for every allowed alphabet size.",
+      "clause": "eventual-finite-exponential-polynomial-expansion",
+      "conclusion": "The equality sums the evaluated polynomials times the successive bases to the word length. Zero polynomials allow bases to be absent.",
+      "definitions": "The polynomial index has one slot for each positive base below the alphabet size. The Lean index starts at zero and is incremented before subtraction.",
+      "dependencies": "The formula uses finite summation, polynomial evaluation, casts and natural powers from Mathlib. The frozen declaration assumes no expansion theorem.",
+      "hypotheses": "Evaluation is asserted at every natural length at least the chosen threshold. The family consists of real polynomials and its values are compared with the real cast of the host count.",
+      "nonvacuity": "Choosing the threshold cannot make the assertion vacuous, because there are infinitely many natural word lengths at or above each threshold.",
+      "quantifiers": "For every fixed admissible alphabet, pattern and positive count, one family of polynomials and one threshold are chosen before the universal quantifier over later lengths.",
+      "scope_and_credit": "The displayed identity in Bruda’s Conjecture One is the required equality. Theorem One dot Four supplies only its binary specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all runs have length one, the numerical bound is one. If the leading-base polynomial is zero, its bottom degree satisfies the bound.",
+      "clause": "largest-base-degree-bound",
+      "conclusion": "Degree is bounded above regardless of whether either sufficiency condition is satisfied. The ordered degree type puts the zero polynomial below natural degrees.",
+      "definitions": "The first slot is the base one below the alphabet size. The bound is the flattened pattern length minus its number of runs plus one.",
+      "dependencies": "Mathlib polynomial degree takes values in natural numbers with an added bottom. The local arithmetic witness constructs the first finite index.",
+      "hypotheses": "Each run has positive length, so the pattern length is at least the run count and natural subtraction matches the integer difference in the paper.",
+      "nonvacuity": "The first slot exists for every admitted alphabet size. For a pattern of two singleton runs the separate equality obligation requires degree one.",
+      "quantifiers": "The bound applies to the same first polynomial in the single family witnessing the eventual expansion for the fixed data.",
+      "scope_and_credit": "Page eighteen Conjecture One bounds the polynomial attached to the largest exponential base. It imposes no such bound on the other slots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton first run, last run or internal run qualifies. Additional singleton runs do not change the requested degree conclusion.",
+      "clause": "singleton-run-suffices",
+      "conclusion": "The singleton condition is one sufficient disjunct for exact top-base degree. The implication leaves all converse classifications open.",
+      "definitions": "A singleton run is a maximal constant block with length one, tested by the corresponding entry in the positive run-length sequence.",
+      "dependencies": "The singleton test uses only finite indexing and equality of natural lengths. It does not rely on the boundary binomial test.",
+      "hypotheses": "Every admissible positive count is covered under the singleton hypothesis. A witness can lie at either boundary or in the interior.",
+      "nonvacuity": "The binary pattern zero then one at prescribed count one satisfies the singleton hypothesis and occurs once in the host equal to the pattern.",
+      "quantifiers": "An existential run index witnesses the length-one condition over all runs of the pattern. The equality then holds for the previously selected polynomial family.",
+      "scope_and_credit": "Conjecture One item one states this sufficiency. Section Four subsection Two separately raises complete characterization for binary patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero is allowed and yields prescribed count one. With two runs both indices are endpoints, and with more runs interior indices cannot witness this disjunct.",
+      "clause": "boundary-binomial-suffices",
+      "conclusion": "The boundary binomial condition by itself suffices for equality of the first polynomial’s degree with the same upper bound.",
+      "definitions": "The boundary test picks index zero or the index whose successor is the run count. The binomial coefficient chooses the run length from its sum with the offset.",
+      "dependencies": "The second test uses Mathlib natural binomial coefficients and finite ordinal values. It imports no criterion for attainability or necessity.",
+      "hypotheses": "The selected first or last run must have length at least two and its coefficient must equal the prescribed count. No bound on the offset is added.",
+      "nonvacuity": "The pattern with two zeros then two ones has no singleton runs. A boundary length of two and offset one give count three, also realized by three zeros then two ones.",
+      "quantifiers": "The second disjunct existentially chooses a boundary run and a natural offset for the already fixed positive occurrence count.",
+      "scope_and_credit": "Bruda’s Conjecture One item two uses the boundary convention clarified in the footnote to Theorem One dot Four on page two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98a117169d7eb8dc49f05a9add6683e85ac663fe98282cbe5cdb77256243261a",
+  "repository": "lean4human/L4H-20261211-064515-801D-FiniteAlphabetSubsequenceFrequencyExpansion",
+  "reviewer_operation": "site-review-B_01hYubSb9m_XpW2_ZUzT_IQYKpbceARdNQUC_s6do",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening and displayed identity of Bruda’s Conjecture One, the surrounding finite-alphabet definition and Definitions One dot One through One dot Three determine the full domain and exact occurrence count. The frozen target requires one eventual expansion and its top-base degree bound together with both sufficiency conditions, retaining the original quantifier order and the first-or-last boundary convention. The report of Vito’s affirmative resolution supplies credit. The separate question on printed page nineteen asks for a complete binary equality classification.",
+  "source_digest": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6",
+  "target_id": "proposition"
+}

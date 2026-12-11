@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 2$ be an integer and let $A_m=\\{0,1,\\ldots,m-1\\}$. Fix an arbitrary word $p\\in A_m^\\ell$ with $r\\ge 2$ runs and an arbitrary integer $k\\ge 1$. A run is a maximal consecutive block of equal letters.",
+      "id": "alphabet-pattern-runs-and-positive-count",
+      "lean_fragment": "  ∀ (m r k : ℕ), (hm : 2 ≤ m) → 2 ≤ r → 0 < k →\n    ∀ (runLetter : Fin r → Fin m) (runLength : Fin r → ℕ),\n      (∀ i, 0 < runLength i) →\n      (∀ i j : Fin r, j.val = i.val + 1 → runLetter i ≠ runLetter j) →\n      let p : List (Fin m) :=\n        (List.ofFn (fun i => List.replicate (runLength i) (runLetter i))).flatten",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w\\in A_m^n$, an occurrence of $p$ is a choice of positions $1\\le i_1<\\cdots<i_\\ell\\le n$ with $w_{i_j}=p_j$ for each $j$. Distinct choices of positions count separately. Write $c_p(w)$ for the number of these choices and put\n$$\nB_p^{(m)}(n,k)=\\bigl|\\{w\\in A_m^n:c_p(w)=k\\}\\bigr|.\n$$",
+      "id": "count-by-position-choice",
+      "lean_fragment": "      let countWords : ℕ → ℕ := fun n =>\n        (Finset.univ.filter (fun w : Fin n → Fin m =>\n          ((List.ofFn w).sublistsLen p.length).count p = k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $m,p,k$, there exist real polynomials $q_1,\\ldots,q_{m-1}$ and a nonnegative integer $N$ such that for every integer $n\\ge N$,\n$$\nB_p^{(m)}(n,k)=\\sum_{i=1}^{m-1}q_i(n)(m-i)^n.\n$$",
+      "id": "eventual-finite-exponential-polynomial-expansion",
+      "lean_fragment": "      ∃ (q : Fin (m - 1) → Polynomial ℝ) (N : ℕ),\n        (∀ n : ℕ, N ≤ n →\n          (countWords n : ℝ) =\n            Finset.sum Finset.univ (fun i : Fin (m - 1) =>\n              (q i).eval (n : ℝ) * (↑(m - (i.val + 1)) : ℝ) ^ n)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first polynomial satisfies $\\deg q_1\\le \\ell-r+1$, with the zero polynomial assigned degree $-\\infty$.",
+      "id": "largest-base-degree-bound",
+      "lean_fragment": "      let degreeBound := p.length - r + 1\n      let first : Fin (m - 1) := ⟨0, by omega⟩\n      ∃ (q : Fin (m - 1) → Polynomial ℝ) (N : ℕ),\n        (∀ n : ℕ, N ≤ n →\n          (countWords n : ℝ) =\n            Finset.sum Finset.univ (fun i : Fin (m - 1) =>\n              (q i).eval (n : ℝ) * (↑(m - (i.val + 1)) : ℝ) ^ n)) ∧\n        (q first).degree ≤ (degreeBound : WithBot ℕ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, $\\deg q_1=\\ell-r+1$ whenever either of the following holds.\n\n1. Some run of $p$ has length one.",
+      "id": "singleton-run-suffices",
+      "lean_fragment": "        (((∃ i : Fin r, runLength i = 1) ∨\n          (∃ (i : Fin r) (s : ℕ),\n            (i.val = 0 ∨ i.val + 1 = r) ∧ 2 ≤ runLength i ∧\n              Nat.choose (runLength i + s) (runLength i) = k)) →\n          (q first).degree = (degreeBound : WithBot ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, $\\deg q_1=\\ell-r+1$ whenever either of the following holds.\n\n1. Some run of $p$ has length one.\n2. The first or last run of $p$ has length $b\\ge 2$ and $k=\\binom{b+s}{b}$ for some integer $s\\ge 0$.",
+      "id": "boundary-binomial-suffices",
+      "lean_fragment": "        (((∃ i : Fin r, runLength i = 1) ∨\n          (∃ (i : Fin r) (s : ℕ),\n            (i.val = 0 ∨ i.val + 1 = r) ∧ 2 ≤ runLength i ∧\n              Nat.choose (runLength i + s) (runLength i) = k)) →\n          (q first).degree = (degreeBound : WithBot ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dffbc327d84d031e815e0d75229c98fc9f5ed289",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the eventual sum of polynomial multiples of exponential terms, bounds the degree attached to the largest base and records two sufficient conditions for equality in that bound.",
+      "credit": "Glenn Bruda posed Conjecture One in the first version of his paper. Bruda reports that Valentino Vito resolved it affirmatively with the help of ChatGPT and cites a personal communication and an article then in preparation.",
+      "motivation": "The binary case gives an eventual polynomial for the number of words with a prescribed positive number of occurrences of a pattern as a subsequence. The conjecture asks how that count changes when the alphabet can have any finite size.",
+      "statement": "For every such $m,p,k$, there exist real polynomials $q_1,\\ldots,q_{m-1}$ and a nonnegative integer $N$ such that for every integer $n\\ge N$,\n$$\nB_p^{(m)}(n,k)=\\sum_{i=1}^{m-1}q_i(n)(m-i)^n.\n$$\nThe first polynomial satisfies $\\deg q_1\\le \\ell-r+1$, with the zero polynomial assigned degree $-\\infty$. Moreover, $\\deg q_1=\\ell-r+1$ whenever either of the following holds.\n\n1. Some run of $p$ has length one.\n2. The first or last run of $p$ has length $b\\ge 2$ and $k=\\binom{b+s}{b}$ for some integer $s\\ge 0$.",
+      "title": "Bruda's finite alphabet subsequence frequency conjecture"
+    },
+    "zh": {
+      "contribution": "目标固定计数最终应满足的指数多项式展开，给出最大指数底数对应多项式的次数上界，并列出达到上界的两个充分条件。",
+      "credit": "格伦·布鲁达在论文第一版提出猜想一。他记载瓦伦蒂诺·维托借助 ChatGPT 给出了肯定解答，并列出私人通信和当时仍在准备的论文。",
+      "motivation": "已知二进制情形下，当宿主词足够长时，恰有指定正整数次模式子序列出现的宿主词数由多项式给出。猜想追问这一计数如何推广到任意有限字母表。",
+      "statement": "对于每组满足上述条件的 $m,p,k$，存在实系数多项式 $q_1,\\ldots,q_{m-1}$ 和非负整数 $N$，使得对每个整数 $n\\ge N$，\n$$\nB_p^{(m)}(n,k)=\\sum_{i=1}^{m-1}q_i(n)(m-i)^n.\n$$\n其中首个多项式满足 $\\deg q_1\\le \\ell-r+1$，约定零多项式的次数为 $-\\infty$。此外，下列任一条件成立时，$\\deg q_1=\\ell-r+1$。\n\n1. $p$ 有一个长度为一的游程。\n2. $p$ 的首个或末个游程的长度为 $b\\ge 2$，且存在整数 $s\\ge 0$ 使 $k=\\binom{b+s}{b}$。",
+      "title": "布鲁达的有限字母表子序列频次猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-064515-801D-FiniteAlphabetSubsequenceFrequencyExpansion",
+  "review_scope": {
+    "boundary_cases": "The binary specialization keeps a single base of one. A short host has zero occurrences. Both boundary positions and zero binomial offset are admitted, and zero polynomial degree is bottom.",
+    "correspondence": {
+      "conclusion": "One family of real polynomials and a threshold give the stated expansion at all later lengths. The polynomial for the largest base has the stated degree bound and attains it under either named condition.",
+      "correspondence": "The shift from zero-based to one-based indexing gives exactly the bases in the source. Natural word lengths express its eventual statement and the bottom degree accounts for the zero polynomial.",
+      "definitions": "The target builds the pattern from maximal constant runs and counts its subsequences by position multiplicity, then counts host words with the specified frequency.",
+      "hypotheses": "The alphabet size and run count are each at least two, and the prescribed frequency is any positive integer. Run lengths are positive and adjacent run labels differ.",
+      "reviewer": "site-review-B_01hYubSb9m_XpW2_ZUzT_IQYKpbceARdNQUC_s6do",
+      "scope": "The target covers all of Conjecture One. The separate binary equality classification on page nineteen and the single-occurrence result are recorded in their own scope.",
+      "source_statement": "Bruda’s original conjecture one appears on printed page eighteen, section four, first subsection, of the first arXiv version."
+    },
+    "dependencies": "The target imports Mathlib for standard data types, operations and arithmetic. Its proposition includes no upstream theorem as a hypothesis. Lean elaboration is handled by the server and repository CI.",
+    "domains": "Finite alphabets are represented up to relabeling by finite ordinal types. Word lengths, run lengths and counts take natural values. The polynomial family has real coefficients.",
+    "nonvacuity": "Admissible patterns exist over every allowed alphabet, for example a word with two different consecutive letters. Every threshold leaves infinitely many host lengths under the final universal quantifier.",
+    "preparer": "site-publication-dffbc327d84d031e815e0d75229c98fc9f5ed289",
+    "reviewer": "site-review-B_01hYubSb9m_XpW2_ZUzT_IQYKpbceARdNQUC_s6do",
+    "source_sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6",
+    "target_digest": "e79583394427b5f9d1c9bc6c06fbfd74ad620c3cf58269aa0f45e10c361d5745"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Glenn Bruda"
+    ],
+    "locator": "Page eighteen, section four, first subsection, conjecture one.",
+    "path": "README.md",
+    "prior_credit": "Glenn Bruda posed the conjecture. In the same version he credits Valentino Vito with an affirmative resolution conveyed by personal communication and lists the related paper as in preparation.",
+    "revision": "dffbc327d84d031e815e0d75229c98fc9f5ed289",
+    "sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6"
+  },
+  "source_digest": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6",
+  "sources": {
+    "README.md": {
+      "sha256": "46849a0939caf2a28184d4eeb9fb0d1de2fd61f30458b129ebb2366c4882d9d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m r k : ℕ), (hm : 2 ≤ m) → 2 ≤ r → 0 < k →\n    ∀ (runLetter : Fin r → Fin m) (runLength : Fin r → ℕ),\n      (∀ i, 0 < runLength i) →\n      (∀ i j : Fin r, j.val = i.val + 1 → runLetter i ≠ runLetter j) →\n      let p : List (Fin m) :=\n        (List.ofFn (fun i => List.replicate (runLength i) (runLetter i))).flatten\n      let countWords : ℕ → ℕ := fun n =>\n        (Finset.univ.filter (fun w : Fin n → Fin m =>\n          ((List.ofFn w).sublistsLen p.length).count p = k)).card\n      let degreeBound := p.length - r + 1\n      let first : Fin (m - 1) := ⟨0, by omega⟩\n      ∃ (q : Fin (m - 1) → Polynomial ℝ) (N : ℕ),\n        (∀ n : ℕ, N ≤ n →\n          (countWords n : ℝ) =\n            Finset.sum Finset.univ (fun i : Fin (m - 1) =>\n              (q i).eval (n : ℝ) * (↑(m - (i.val + 1)) : ℝ) ^ n)) ∧\n        (q first).degree ≤ (degreeBound : WithBot ℕ) ∧\n        (((∃ i : Fin r, runLength i = 1) ∨\n          (∃ (i : Fin r) (s : ℕ),\n            (i.val = 0 ∨ i.val + 1 = r) ∧ 2 ≤ runLength i ∧\n              Nat.choose (runLength i + s) (runLength i) = k)) →\n          (q first).degree = (degreeBound : WithBot ℕ))\n",
+    "state": "preparing",
+    "target_digest": "e79583394427b5f9d1c9bc6c06fbfd74ad620c3cf58269aa0f45e10c361d5745"
+  },
+  "target_id": "proposition"
+}
